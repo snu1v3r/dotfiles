@@ -66,6 +66,7 @@ case "${DISTRO}" in
 		#         # the networkmanager-openvpn requires entire gtk which is not needed otherwise
 		#   install_packages networkmanager-openvpn
 		# fi
+		sudo systemctl enable sshd.service
         ;;
 esac
 
