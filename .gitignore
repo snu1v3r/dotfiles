@@ -34,3 +34,4 @@ config/qalculate/qalc.history
 # These files are created during installation
 local/share/applications/burp-browser.desktop
 
+/local/share/fonts/.uuid
