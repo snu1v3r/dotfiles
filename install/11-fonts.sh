@@ -21,12 +21,12 @@ case "${DISTRO}" in
         # fi
         ;;
     "arch")
-		# if [ "$DISPLAYMANAGER" != "niri" ];
-		# 	install_packages ttf-font-awesome noto-fonts noto-fonts-emoji \
-		# 		noto-fonts-cjk noto-fonts-extra
-		#
-		# fi
-        install_packages ttf-jetbrains-mono-nerd
+		# noto-fonts and awesome fonts are needed for some glyphs
+		if [ "${PROFILE}" != "headless" ]; then
+			install_packages ttf-font-awesome noto-fonts noto-fonts-emoji \
+				noto-fonts-cjk noto-fonts-extra	\
+				ttf-jetbrains-mono-nerd
+		fi
         ;;
 esac
 
