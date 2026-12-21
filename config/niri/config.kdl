@@ -660,6 +660,7 @@ binds {
 }
     // Mod+K { spawn "keepassxc"; }
     Mod+V { spawn "virt-manager"; }
+    Alt+V { spawn-sh "nmcli c show --active | grep host-wg && nmcli c down host-wg || nmcli c up host-wg"; }
     
 }
 
