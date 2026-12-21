@@ -35,3 +35,4 @@ config/qalculate/qalc.history
 local/share/applications/burp-browser.desktop
 
 /local/share/fonts/.uuid
+/config/keepassxc/keepassxc.ini
