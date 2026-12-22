@@ -35,12 +35,16 @@ sudo chsh -s $(which zsh) "${USER}"
 # Login directly as user, rely on hyprlock for security only used on the basevm and headless, main machine uses SDDM
 # BUG: Disabled due to possible incompatibility with debian
 if [ ! "${PROFILE}" = "main" ]; then
+	if [ "${DISTRO}" = "debian" ]; then
+		install_package mingetty
+	fi
 	sudo mkdir -p /etc/systemd/system/getty@tty1.service.d
     sudo tee /etc/systemd/system/getty@tty1.service.d/override.conf >/dev/null <<- EOF
 	[Service]
 	ExecStart=
 	ExecStart=-/usr/bin/agetty --autologin $USER --noclear %I \$TERM
 	EOF
+
 fi
 
 # Set identification from install inputs

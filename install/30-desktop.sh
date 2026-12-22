@@ -15,7 +15,8 @@ if [ ! "${PROFILE}" = "headless" ]; then
 			fi
             ;;
         "debian"|"ubuntu")
-            install_packages network-manager gnome-sushi fcitx5-config-qt flameshot
+            install_packages network-manager gnome-sushi fcitx5-config-qt flameshot \
+				network-manager-openvpn-gnome network-manager-openvpn
             ;;
     esac
 

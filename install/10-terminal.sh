@@ -8,11 +8,6 @@ case "${DISTRO}" in
     "debian"|"kali"|"ubuntu")
         install_packages fd-find openssh-client openssh-server p7zip python3-venv 
 
-		# FIX: only enabled for non headless installations
-		# This should also be moved to a different script 
-		if [ ! "${PROFILE}" = "headless" ]; then
-            install_packages network-manager-openvpn-gnome network-manager-openvpn
-		fi
         #
         # Sometimes bat is named batcat. if batcat exists we make a symbolic link to bat
         if [ -f /usr/bin/batcat ]; then
