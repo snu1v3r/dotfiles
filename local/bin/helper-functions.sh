@@ -17,7 +17,7 @@ fi
 
 
 log_info() {
-    if [[ "${BASH_SOURCE[1]}" =~ "/dev/fd" ]] || [[ "${BASH_SOURCE[1]}" =~ "install.sh" ]]; then 
+    if [[ "${BASH_SOURCE[1]}" =~ /dev/fd/[0-9]{2,4} ]] || [[ "${BASH_SOURCE[1]}" =~ "install.sh" ]] || [[ "${BASH_SOURCE[1]}" =~ [0-9]{2}-[-a-zA-Z]+.sh ]]; then 
         echo -e "$(date +%T) ${BLUE}[i]${CLEAR} $1" | tee -a "${HOME}/install_log.txt"
     else
         echo -e "${BLUE}[i]${CLEAR} $1"
@@ -25,7 +25,7 @@ log_info() {
 }
 
 log_warning() {
-    if [[ "${BASH_SOURCE[1]}" =~ "/dev/fd" ]] || [[ "${BASH_SOURCE[1]}" =~ "install.sh" ]]; then 
+    if [[ "${BASH_SOURCE[1]}" =~ /dev/fd/[0-9]{2,4} ]] || [[ "${BASH_SOURCE[1]}" =~ "install.sh" ]] || [[ "${BASH_SOURCE[1]}" =~ [0-9]{2}-[-a-zA-Z]+.sh ]]; then 
         echo -e "$(date +%T) ${ORANGE}[!]${CLEAR} $1" | tee -a "${HOME}/install_log.txt"
     else
         echo -e "${ORANGE}[!]${CLEAR} $1"
@@ -33,7 +33,7 @@ log_warning() {
 }
 
 log_success() {
-    if [[ "${BASH_SOURCE[1]}" =~ "/dev/fd" ]] || [[ "${BASH_SOURCE[1]}" =~ "install.sh" ]]; then 
+    if [[ "${BASH_SOURCE[1]}" =~ /dev/fd/[0-9]{2,4} ]] || [[ "${BASH_SOURCE[1]}" =~ "install.sh" ]] || [[ "${BASH_SOURCE[1]}" =~ [0-9]{2}-[-a-zA-Z]+.sh ]]; then 
         echo -e "$(date +%T) ${GREEN}[*]${CLEAR} $1" | tee -a "${HOME}/install_log.txt"
     else
         echo -e "${GREEN}[*]${CLEAR} $1"
@@ -41,7 +41,7 @@ log_success() {
 }
 
 log_error() {
-    if [[ "${BASH_SOURCE[1]}" =~ "/dev/fd" ]] || [[ "${BASH_SOURCE[1]}" =~ "install.sh" ]]; then 
+    if [[ "${BASH_SOURCE[1]}" =~ /dev/fd/[0-9]{2,4} ]] || [[ "${BASH_SOURCE[1]}" =~ "install.sh" ]] || [[ "${BASH_SOURCE[1]}" =~ [0-9]{2}-[-a-zA-Z]+.sh ]]; then 
         echo -e "$(date +%T) ${RED}[E]${CLEAR} $1" | tee -a "${HOME}/install_log.txt"
     else
         echo -e "${RED}[E]${CLEAR} $1"
