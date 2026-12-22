@@ -42,3 +42,11 @@ chmod +x "${HOME}/first_boot.sh"
 
 # stow is needed for activating the configuration directories
 install_packages stow
+
+# Use stow to create links in the .local directory for dotfiles
+mkdir -p "${HOME}/.local/bin"
+stow --target="${HOME}/.local" --dir="${HOME}/.local/share/dotfiles/local" .
+
+# Use stow to create links to config of dotfiles
+mkdir -p "${HOME}/.config"
+stow --target="${HOME}/.config" --dir="${HOME}/.local/share/dotfiles/config" .

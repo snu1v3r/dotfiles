@@ -1,15 +1,6 @@
 #!/usr/bin/env bash
 source "${HOME}/.local/bin/helper-functions.sh"
 
-# Use stow to create links in the .local directory for dotfiles
-mkdir -p "${HOME}/.local/bin"
-stow --target="${HOME}/.local" --dir="${HOME}/.local/share/dotfiles/local" .
-
-# Use stow to create links to config of dotfiles
-mkdir -p "${HOME}/.config"
-stow --target="${HOME}/.config" --dir="${HOME}/.local/share/dotfiles/config" .
-
-
 if [ ! "${PROFILE}" = "headless" ] && [ ! "${RESOLUTION}" = "MULTI" ]; then
     tee "${HOME}/.setresolution.sh" &>/dev/null <<EOF
 #!/usr/bin/env bash
