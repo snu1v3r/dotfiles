@@ -15,7 +15,8 @@ case "${DISTRO}" in
 		  shellcheck-bin bash-language-server \
 		  lua-language-server \
 		  ruff python-lsp-server python-lsp-all \
-		  marksman tree-sitter-cli
+		  marksman tree-sitter-cli \
+		  npm
         ;;
 esac
 
