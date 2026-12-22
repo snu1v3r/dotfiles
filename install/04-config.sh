@@ -23,7 +23,7 @@ if [ ! "${PROFILE}" = "main" ]; then
 		log_info "Passwordless login selected"
 		AGETTY_PATH=/usr/bin/agetty
 		if [ "${DISTRO}" = "debian" ]; then
-			install_package mingetty
+			install_packages mingetty
 			AGETTY_PATH=/usr/sbin/agetty
 		fi
 		sudo tee /etc/systemd/system/getty@tty1.service.d/override.conf >/dev/null <<- EOF
