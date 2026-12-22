@@ -26,25 +26,20 @@ install_packages zsh
 # Set zsh as default shell
 sudo chsh -s $(which zsh) "${USER}"
 
-
-##### TODO 
-# These configuration originate from omarchy,
-# they might be relevant on other distros/flavors
-# but no real decission has been made
-
-# Login directly as user, rely on hyprlock for security only used on the basevm and headless, main machine uses SDDM
-# BUG: Disabled due to possible incompatibility with debian
 if [ ! "${PROFILE}" = "main" ]; then
-	if [ "${DISTRO}" = "debian" ]; then
-		install_package mingetty
+	if gum confirm "Passwordless login?" --default="no";  then
+		log_info "Passwordless login selected"
+		AGETTY_PATH=/usr/bin/agetty
+		if [ "${DISTRO}" = "debian" ]; then
+			install_package mingetty
+			AGETTY_PATH=/usr/sbin/agetty
+		fi
+		sudo tee /etc/systemd/system/getty@tty1.service.d/override.conf >/dev/null <<- EOF
+		[Service]
+		ExecStart=
+		ExecStart=-$AGETTY_PATH --autologin $USER --noclear %I \$TERM
+		EOF
 	fi
-	sudo mkdir -p /etc/systemd/system/getty@tty1.service.d
-    sudo tee /etc/systemd/system/getty@tty1.service.d/override.conf >/dev/null <<- EOF
-	[Service]
-	ExecStart=
-	ExecStart=-/usr/bin/agetty --autologin $USER --noclear %I \$TERM
-	EOF
-
 fi
 
 # Set identification from install inputs
