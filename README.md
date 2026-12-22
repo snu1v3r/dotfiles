@@ -5,16 +5,33 @@ This repository contains my custom dotfiles for *Zsh*, *Vim* and *Tmux*. Initial
 There are two methods for installation. An automatic method and a manual method:
 
 ### Automatic Method
-Only a single command is needed and all installation steps will be performed:
+Only a single command (in two variants) is needed and all installation steps will be performed.
 
-```bash
-bash <(curl -L https://raw.githubusercontent.com/snu1v3r/dotfiles/main/deploy.sh)
+First is a `curl` variant typically used for *Arch* and *Ubuntu*:
+```bash title='basic installation with curl'
+bash <(curl -s https://raw.githubusercontent.com/snu1v3r/dotfiles/main/install.sh)
+```
+
+Second is a `wget` variant typically used for *Debian* and *Ubuntu*:
+```bash title='basic installation with wget'
+bash <(wget -qO- https://raw.githubusercontent.com/snu1v3r/dotfiles/main/install.sh)
+```
+
+#### Custom installation from alternative branch
+It is also possible to install the dotfiles from an alternative branch:
+
+```bash title='basic installation with curl'
+BRANCH=<branch> bash <(curl -s https://raw.githubusercontent.com/snu1v3r/dotfiles/<branch>/install.sh)
+```
+
+```bash title='basic installation with wget'
+BRANCH=<branch> bash <(wget -qO- https://raw.githubusercontent.com/snu1v3r/dotfiles/<branch>/install.sh)
 ```
 
 ### Manual method
 This method only uses two simple steps:
 
-```bash
+```bash title='manual installation method'
 git clone --recursive --depth 1 --shallow-submodules https://github.com/snu1v3r/dotfiles.git
 ~/dotfiles/deploy.sh
 ```
