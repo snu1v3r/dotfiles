@@ -11,7 +11,7 @@ case "${DISTRO}" in
 		# FIX: only enabled for non headless installations
 		# This should also be moved to a different script 
 		if [ ! "${PROFILE}" = "headless" ]; then
-            network-manager-openvpn-gnome network-manager-openvpn
+            install_packages network-manager-openvpn-gnome network-manager-openvpn
 		fi
         #
         # Sometimes bat is named batcat. if batcat exists we make a symbolic link to bat

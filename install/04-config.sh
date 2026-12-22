@@ -34,14 +34,14 @@ sudo chsh -s $(which zsh) "${USER}"
 
 # Login directly as user, rely on hyprlock for security only used on the basevm and headless, main machine uses SDDM
 # BUG: Disabled due to possible incompatibility with debian
-# if [ ! "${PROFILE}" = "main" ]; then
-# 	sudo mkdir -p /etc/systemd/system/getty@tty1.service.d
-#     sudo tee /etc/systemd/system/getty@tty1.service.d/override.conf >/dev/null <<- EOF
-# 	[Service]
-# 	ExecStart=
-# 	ExecStart=-/usr/bin/agetty --autologin $USER --noclear %I \$TERM
-# 	EOF
-# fi
+if [ ! "${PROFILE}" = "main" ]; then
+	sudo mkdir -p /etc/systemd/system/getty@tty1.service.d
+    sudo tee /etc/systemd/system/getty@tty1.service.d/override.conf >/dev/null <<- EOF
+	[Service]
+	ExecStart=
+	ExecStart=-/usr/bin/agetty --autologin $USER --noclear %I \$TERM
+	EOF
+fi
 
 # Set identification from install inputs
 if [[ -n "${USER_NAME//[[:space:]]/}" ]]; then
