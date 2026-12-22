@@ -1,5 +1,4 @@
 #!/usr/bin/env bash
-source "${HOME}/.local/bin/helper-functions.sh"
 
 if [ ! "${PROFILE}" = "headless" ] && [ ! "${RESOLUTION}" = "MULTI" ]; then
     tee "${HOME}/.setresolution.sh" &>/dev/null <<EOF
@@ -18,21 +17,6 @@ install_packages zsh
 # Set zsh as default shell
 sudo chsh -s $(which zsh) "${USER}"
 
-if [ ! "${PROFILE}" = "main" ]; then
-	if gum confirm "Passwordless login?" --default="no";  then
-		log_info "Passwordless login selected"
-		AGETTY_PATH=/usr/bin/agetty
-		if [ "${DISTRO}" = "debian" ]; then
-			install_packages mingetty
-			AGETTY_PATH=/usr/sbin/agetty
-		fi
-		sudo tee /etc/systemd/system/getty@tty1.service.d/override.conf >/dev/null <<- EOF
-		[Service]
-		ExecStart=
-		ExecStart=-$AGETTY_PATH --autologin $USER --noclear %I \$TERM
-		EOF
-	fi
-fi
 
 # Set identification from install inputs
 if [[ -n "${USER_NAME//[[:space:]]/}" ]]; then

@@ -43,7 +43,26 @@ else
         PROFILE=${RESULT,,} # This lowercases the argument
       fi
     fi
+
     log_info "The following profile is used: $PROFILE"
+
+	# Select passwordless login
+	if [ ! "${PROFILE}" = "main" ]; then
+		if gum confirm "Passwordless login?" --default="no";  then
+			log_info "Passwordless login selected"
+			AGETTY_PATH=/usr/bin/agetty
+			if [ "${DISTRO}" = "debian" ]; then
+				install_packages mingetty
+				AGETTY_PATH=/usr/sbin/agetty
+			fi
+			sudo mkdir -p /etc/systemd/system/getty@tty1.service.d
+			sudo tee /etc/systemd/system/getty@tty1.service.d/override.conf >/dev/null <<- EOF
+			[Service]
+			ExecStart=
+			ExecStart=-$AGETTY_PATH --autologin $USER --noclear %I \$TERM
+			EOF
+		fi
+	fi
 
 	# Select DM
 	if [ "${DISTRO}" = "arch" ] && [ ! "${PROFILE}" = "headless" ]; then
