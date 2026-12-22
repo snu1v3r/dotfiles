@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+source "${HOME}/.local/bin/helper-functions.sh"
 
 # Use stow to create links in the .local directory for dotfiles
 mkdir -p "${HOME}/.local/bin"
