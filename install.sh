@@ -32,7 +32,7 @@ log_info "Distribution used is: ${DISTRO}"
 for f in ~/.local/share/dotfiles/install/*.sh; do
   log_info "Starting $f"
   # Set trap before sourcing
-  trap 'log_error $LINENO $?' ERR
+  trap 'log_error $0:$LINENO $?' ERR
   source "$f"
 done
 
