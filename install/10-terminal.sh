@@ -71,10 +71,10 @@ case "${DISTRO}" in
 esac
 
 case "${DISTRO}" in
-    "ubuntu"|"arch")
+    "arch")
         install_packages tldr
         ;;
-    "kali"|"debian")
+    "kali"|"debian"|"ubuntu")
         install_packages tealdeer
         ;;
 esac

@@ -50,11 +50,14 @@ else
 	if [ ! "${PROFILE}" = "main" ]; then
 		if gum confirm "Passwordless login?" --default="no";  then
 			log_info "Passwordless login selected"
-			AGETTY_PATH=/usr/bin/agetty
-			if [ "${DISTRO}" = "debian" ]; then
-				install_packages mingetty
-				AGETTY_PATH=/usr/sbin/agetty
-			fi
+			case "${DISTRO}" in
+				"ubuntu"|"debian")
+					AGETTY_PATH=/usr/sbin/agetty
+					;;
+				"*")
+					AGETTY_PATH=/usr/bin/agetty
+					;;
+			esac
 			sudo mkdir -p /etc/systemd/system/getty@tty1.service.d
 			sudo tee /etc/systemd/system/getty@tty1.service.d/override.conf >/dev/null <<- EOF
 			[Service]
