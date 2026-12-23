@@ -25,7 +25,7 @@ export BASH_ENV=\${HOME}/.local/bin/helper-functions.sh
 EOF
 
 # Needed to update the agent socket on each ssh connection for tmux
-mkdir "${HOME}/.ssh"
+mkdir -p "${HOME}/.ssh"
 tee "${HOME}/.ssh/rc" &>/dev/null <<EOF
 #!/bin/bash
 
