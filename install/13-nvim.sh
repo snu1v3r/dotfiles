@@ -18,7 +18,7 @@ case "${DISTRO}" in
         install_packages nvim \
 		  shellcheck-bin bash-language-server \
 		  lua-language-server \
-		  ruff python-lsp-server python-lsp-all \
+		  ruff ty \
 		  marksman tree-sitter-cli \
 		  npm
         ;;
