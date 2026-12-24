@@ -13,11 +13,11 @@ else
 		fi
 	fi
 fi
-log_info "Cloning Dotfiles..."
 if ! command -v git &>/dev/null ; then
-    log_info "Installing git..."
-    install_packages git
+	log_info "Installing git..."
+	install_packages git
 fi
+log_info "Cloning Dotfiles..."
 rm -rf ~/.local/share/dotfiles/
 
 git clone -b "${BRANCH:-main}" --recurse-submodules --shallow-submodules https://github.com/snu1v3r/dotfiles.git ~/.local/share/dotfiles >/dev/null
