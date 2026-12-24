@@ -2,7 +2,7 @@ vim.api.nvim_create_autocmd("TextYankPost", {
     desc = "Highlight when yanking (copying) text",
     group = vim.api.nvim_create_augroup("kickstart-highlight-yank", { clear = true }),
     callback = function()
-        vim.highlight.on_yank()
+        vim.hl.hl_op()
     end,
 })
 
@@ -40,7 +40,6 @@ vim.diagnostic.config({
 })
 vim.lsp.enable("ansiblels")
 vim.lsp.enable("lua_ls")
--- vim.lsp.enable("pylsp")
 vim.lsp.enable("ty")
 vim.lsp.enable("ruff")
 vim.lsp.enable("bashls")
