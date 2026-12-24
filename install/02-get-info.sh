@@ -54,7 +54,7 @@ else
 				"ubuntu"|"debian")
 					AGETTY_PATH=/usr/sbin/agetty
 					;;
-				"*")
+				*)
 					AGETTY_PATH=/usr/bin/agetty
 					;;
 			esac
